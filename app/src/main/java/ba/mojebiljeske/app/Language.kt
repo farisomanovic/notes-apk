@@ -3,7 +3,7 @@ package ba.mojebiljeske.app
 import android.app.Activity
 import android.app.LocaleManager
 import android.content.Context
-import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import androidx.core.content.edit
@@ -34,15 +34,12 @@ object Language {
         }
     }
 
-    /** Used before Android 13, from attachBaseContext. */
-    fun wrap(context: Context): Context {
-        if (Build.VERSION.SDK_INT >= 33) return context
+    /** The language the app has to set by itself, or null if the system takes care of it. */
+    fun override(context: Context): Locale? {
+        if (Build.VERSION.SDK_INT >= 33) return null
         val tag = current(context)
-        val locale = if (tag.isEmpty()) systemLocale() else Locale.forLanguageTag(tag)
+        val locale = if (tag.isEmpty()) Resources.getSystem().configuration.locales[0] else Locale.forLanguageTag(tag)
         Locale.setDefault(locale) // for dates and sorting
-        if (tag.isEmpty()) return context
-        return context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(locale) })
+        return locale.takeIf { tag.isNotEmpty() }
     }
-
-    private fun systemLocale() = android.content.res.Resources.getSystem().configuration.locales[0]
 }

@@ -6,22 +6,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
 import ba.mojebiljeske.app.data.Accent
 import ba.mojebiljeske.app.data.Mode
 import ba.mojebiljeske.app.data.Prefs
 
 @Composable
-fun NotesTheme(prefs: Prefs, content: @Composable () -> Unit) {
-    val density = LocalDensity.current
-    // The size chosen in the app is added to the one chosen in the phone's settings.
-    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * prefs.fontScale)) {
-        MaterialTheme(colorsFor(prefs.accent, prefs.isDark(), prefs.mode == Mode.BLACK), content = content)
-    }
-}
+fun NotesTheme(prefs: Prefs, content: @Composable () -> Unit) =
+    MaterialTheme(colorsFor(prefs.accent, prefs.isDark(), prefs.mode == Mode.BLACK), content = content)
 
 @Composable
 fun Prefs.isDark() = when (mode) {

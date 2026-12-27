@@ -1,6 +1,7 @@
 package ba.mojebiljeske.app
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -49,7 +50,21 @@ import ba.mojebiljeske.app.ui.noteTheme
 class MainActivity : ComponentActivity() {
     private val model by viewModels<MainViewModel>()
 
-    override fun attachBaseContext(base: Context) = super.attachBaseContext(Language.wrap(base))
+    private var fontStep = 0
+
+    /**
+     * Language and font size are set for the whole activity, so that dialogs and menus have them too.
+     * The size chosen in the app is added to the one chosen in the phone's settings.
+     */
+    override fun attachBaseContext(base: Context) {
+        val prefs = base.app.prefs.state.value
+        fontStep = prefs.fontStep
+        val changes = Configuration().apply {
+            fontScale = base.resources.configuration.fontScale * prefs.fontScale
+            Language.override(base)?.let(::setLocale)
+        }
+        super.attachBaseContext(base.createConfigurationContext(changes))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,6 +88,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun App() {
         val prefs by app.prefs.state.collectAsState()
+        LaunchedEffect(prefs.fontStep) { if (prefs.fontStep != fontStep) recreate() }
         NotesTheme(prefs) {
             val snackbar = remember { SnackbarHostState() }
             LaunchedEffect(Unit) { model.messages.collect { snackbar.show(it) } }
