@@ -80,7 +80,7 @@ class DrawModel(val original: String?, start: Sketch) {
     val changed get() = strokes != initial
 
     fun down(p: Offset) {
-        if (tool == Tool.ERASER) return erase(p)
+        if (tool == Tool.ERASER) return erase(p, from = p)
         val marker = tool == Tool.MARKER
         current = Stroke(color.toArgb(), if (marker) markerWidth else penWidth, marker, listOf(p.x, p.y))
     }
@@ -102,10 +102,16 @@ class DrawModel(val original: String?, start: Sketch) {
         strokes = history.current
     }
 
-    /** Removes whole lines. */
-    private fun erase(p: Offset) {
-        val left = strokes.filterNot { it.touches(p.x, p.y, 14f) }
+    private var erasedTo = Offset.Zero
+
+    /** Removes whole lines touched on the way from the last place to [p], so fast moves do not skip any. */
+    private fun erase(p: Offset, from: Offset = erasedTo) {
+        val steps = ((p - from).getDistance() / ERASER).toInt() + 1
+        val left = strokes.filterNot { line ->
+            (1..steps).any { i -> (from + (p - from) * (i.toFloat() / steps)).let { line.touches(it.x, it.y, ERASER) } }
+        }
         if (left.size != strokes.size) strokes = left
+        erasedTo = p
     }
 
     fun undo() { strokes = history.undo(); refresh() }
@@ -114,6 +120,10 @@ class DrawModel(val original: String?, start: Sketch) {
     private fun refresh() {
         canUndo = history.canUndo
         canRedo = history.canRedo
+    }
+
+    private companion object {
+        const val ERASER = 14f
     }
 }
 
