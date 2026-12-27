@@ -45,6 +45,7 @@
     <string name="ascending">Uzlazno</string>
     <string name="descending">Silazno</string>
     <string name="display">Prikaz</string>
+    <string name="layout">Raspored</string>
     <string name="view_grid">Mreža</string>
     <string name="view_list">Lista</string>
     <string name="columns">Kolone</string>

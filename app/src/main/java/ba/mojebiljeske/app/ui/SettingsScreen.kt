@@ -104,7 +104,7 @@ fun SettingsScreen(
 /** How notes look in the list. Shown in settings and on the main screen. */
 @Composable
 fun DisplayOptions(prefs: Prefs, onPrefs: (Prefs.() -> Prefs) -> Unit) = Column {
-    Label(R.string.display)
+    Label(R.string.layout)
     Choice(listOf(true, false), prefs.grid, { if (it) R.string.view_grid else R.string.view_list }) { onPrefs { copy(grid = it) } }
     if (prefs.grid) {
         Label(R.string.columns)

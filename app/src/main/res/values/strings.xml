@@ -44,6 +44,7 @@
     <string name="ascending">Ascending</string>
     <string name="descending">Descending</string>
     <string name="display">Display</string>
+    <string name="layout">Layout</string>
     <string name="view_grid">Grid</string>
     <string name="view_list">List</string>
     <string name="columns">Columns</string>
