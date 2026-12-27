@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import ba.mojebiljeske.app.data.Filter
 import ba.mojebiljeske.app.ui.DrawScreen
@@ -85,6 +86,8 @@ class MainActivity : ComponentActivity() {
             }
 
             val top = model.screens.last()
+            val keyboard = LocalSoftwareKeyboardController.current
+            LaunchedEffect(top) { if (top !is Screen.Editor) keyboard?.hide() }
             SystemBars(if (top is Screen.Editor) noteTheme(top.model.theme).isDark else prefs.isDark())
         }
     }

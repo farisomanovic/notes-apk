@@ -86,7 +86,6 @@ class NoteEditText(context: Context, private val drawings: Drawings) : EditText(
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
         imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
         isSaveEnabled = false // the note is restored from storage
-        setLineSpacing(0f, 1.25f)
         addTextChangedListener(Watcher())
     }
 
@@ -98,6 +97,8 @@ class NoteEditText(context: Context, private val drawings: Drawings) : EditText(
         setTextColor(new.text)
         setHintTextColor(fade(new.text, 0.4f))
         setTextSize(TypedValue.COMPLEX_UNIT_PX, new.em)
+        // A fixed addition, because a multiplier would also leave a big gap under drawings.
+        setLineSpacing(new.em * 0.3f, 1f)
         load(doc, selectionStart)
     }
 
