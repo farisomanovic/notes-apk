@@ -153,6 +153,7 @@ class DrawingSpan(val id: String, private val drawings: Drawings, private val wi
 
 private fun TextPaint.addTypefaceStyle(style: Int) {
     val wanted = (typeface?.style ?: 0) or style
+    @Suppress("WrongConstant") // a combination of BOLD and ITALIC is a valid style
     typeface = Typeface.create(typeface, wanted)
     val missing = wanted and typeface.style.inv()
     if (missing and Typeface.BOLD != 0) isFakeBoldText = true

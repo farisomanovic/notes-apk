@@ -5,7 +5,6 @@
     <!-- Common -->
     <string name="back">Nazad</string>
     <string name="cancel">Otkaži</string>
-    <string name="ok">U redu</string>
     <string name="delete">Obriši</string>
     <string name="save">Sačuvaj</string>
     <string name="more">Više</string>
@@ -38,7 +37,6 @@
     <string name="redo">Ponovi</string>
 
     <!-- Sorting and display -->
-    <string name="sort">Sortiranje</string>
     <string name="sort_modified">Datum izmjene</string>
     <string name="sort_created">Datum kreiranja</string>
     <string name="sort_title">Naslov</string>

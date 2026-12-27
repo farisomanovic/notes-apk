@@ -5,7 +5,6 @@
     <!-- Common -->
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
-    <string name="ok">OK</string>
     <string name="delete">Delete</string>
     <string name="save">Save</string>
     <string name="more">More</string>
@@ -37,7 +36,6 @@
     <string name="redo">Redo</string>
 
     <!-- Sorting and display -->
-    <string name="sort">Sort</string>
     <string name="sort_modified">Date modified</string>
     <string name="sort_created">Date created</string>
     <string name="sort_title">Title</string>
