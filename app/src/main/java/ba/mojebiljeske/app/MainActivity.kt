@@ -15,6 +15,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -93,7 +94,8 @@ class MainActivity : ComponentActivity() {
             val snackbar = remember { SnackbarHostState() }
             LaunchedEffect(Unit) { model.messages.collect { snackbar.show(it) } }
             BackHandler(model.screens.size > 1) { model.back() }
-            Box(Modifier.fillMaxSize()) {
+            // Takes the focus Android gives by itself. Otherwise the search would get it and open the keyboard.
+            Box(Modifier.fillMaxSize().focusable()) {
                 AnimatedContent(
                     model.screens.last(), transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "screen",
                 ) { screen -> Content(screen) }
