@@ -8,6 +8,7 @@ import android.view.Gravity
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -73,6 +74,13 @@ class EditorView(context: Context, drawings: Drawings) : ScrollView(context) {
 
     fun showKeyboard() {
         ViewCompat.getWindowInsetsController(body)?.show(WindowInsetsCompat.Type.ime())
+    }
+
+    fun hideKeyboard() {
+        // Asked directly, because on older versions the newer way does nothing here.
+        (context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(windowToken, 0)
+        body.clearFocus()
+        title.clearFocus()
     }
 
     fun onTitleChanged(action: () -> Unit) {

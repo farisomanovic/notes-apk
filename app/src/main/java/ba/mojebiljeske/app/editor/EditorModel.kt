@@ -54,7 +54,10 @@ class EditorModel(private val repository: Repository, private val note: Note, pr
         view.body.onFormat = { format = it }
         view.body.onUndo = { undo() }
         view.body.onRedo = { redo() }
-        pendingDrawing?.let { (old, new) -> applyDrawing(view, old, new) }
+        pendingDrawing?.let { (old, new) ->
+            applyDrawing(view, old, new)
+            if (old == null) focusBody = true // continue writing under the new drawing
+        }
         pendingDrawing = null
         if (focusBody) view.post {
             view.body.requestFocus()
@@ -83,6 +86,8 @@ class EditorModel(private val repository: Repository, private val note: Note, pr
         handler.removeCallbacks(flushLater)
         handler.postDelayed(flushLater, 500)
     }
+
+    fun hideKeyboard() { view?.hideKeyboard() }
 
     /** Saves now, if there is something to save. */
     fun flush() {

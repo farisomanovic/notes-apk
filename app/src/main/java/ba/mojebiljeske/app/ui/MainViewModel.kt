@@ -165,6 +165,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun draw(editor: EditorModel, id: String?) {
         editor.flush()
+        editor.hideKeyboard()
         viewModelScope.launch {
             val sketch = withContext(Dispatchers.IO) { id?.let(app.drawings::sketch) } ?: Sketch()
             if (screens.last() is Screen.Editor) open(Screen.Draw(DrawModel(id, sketch), editor))
