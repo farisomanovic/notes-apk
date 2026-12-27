@@ -1,5 +1,6 @@
 package ba.mojebiljeske.app.editor
 
+import android.annotation.SuppressLint
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
@@ -151,9 +152,9 @@ class DrawingSpan(val id: String, private val drawings: Drawings, private val wi
     }
 }
 
+@SuppressLint("WrongConstant") // a combination of BOLD and ITALIC is a valid style
 private fun TextPaint.addTypefaceStyle(style: Int) {
     val wanted = (typeface?.style ?: 0) or style
-    @Suppress("WrongConstant") // a combination of BOLD and ITALIC is a valid style
     typeface = Typeface.create(typeface, wanted)
     val missing = wanted and typeface.style.inv()
     if (missing and Typeface.BOLD != 0) isFakeBoldText = true
