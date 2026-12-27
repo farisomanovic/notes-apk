@@ -1,1 +1,155 @@
-<resources><string name="app_name">Notes</string></resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Notes</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="more">More</string>
+    <string name="settings">Settings</string>
+
+    <!-- List of notes -->
+    <string name="search">Search titles and text</string>
+    <string name="clear_search">Clear search</string>
+    <string name="folder_all">All</string>
+    <string name="folder_uncategorized">Uncategorized</string>
+    <string name="folder_trash">Recently deleted</string>
+    <string name="folders">Folders</string>
+    <string name="new_note">New note</string>
+    <string name="no_notes">No notes here yet</string>
+    <string name="nothing_found">Nothing found</string>
+    <string name="drawing">Drawing</string>
+    <plurals name="notes_count">
+        <item quantity="one">%d note</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
+    <string name="selected_count">%d selected</string>
+    <string name="select_all">Select all</string>
+    <string name="cancel_selection">Cancel selection</string>
+    <string name="pin">Pin to top</string>
+    <string name="unpin">Unpin</string>
+    <string name="move_to_folder">Move to folder</string>
+    <string name="moved_to_trash">Moved to Recently deleted</string>
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+
+    <!-- Sorting and display -->
+    <string name="sort">Sort</string>
+    <string name="sort_modified">Date modified</string>
+    <string name="sort_created">Date created</string>
+    <string name="sort_title">Title</string>
+    <string name="ascending">Ascending</string>
+    <string name="descending">Descending</string>
+    <string name="display">Display</string>
+    <string name="view_grid">Grid</string>
+    <string name="view_list">List</string>
+    <string name="columns">Columns</string>
+    <string name="title_lines">Title lines</string>
+    <string name="content_lines">Text lines</string>
+    <string name="content_lines_hint">In the grid, a square shows as many lines as fit</string>
+    <string name="show_date">Show date</string>
+
+    <!-- Folders -->
+    <string name="new_folder">New folder</string>
+    <string name="rename_folder">Rename folder</string>
+    <string name="folder_name">Name</string>
+    <string name="folder_exists">A folder with this name already exists</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="delete_folder_title">Delete folder “%s”?</string>
+    <string name="delete_folder_text">Notes inside are not deleted. They move to Uncategorized.</string>
+
+    <!-- Recently deleted -->
+    <string name="trash_empty">Nothing deleted</string>
+    <string name="trash_hint">Notes stay here until you delete them for good.</string>
+    <string name="empty_trash">Delete all</string>
+    <string name="restore">Restore</string>
+    <string name="delete_forever">Delete forever</string>
+    <string name="delete_forever_title">Delete forever?</string>
+    <string name="delete_forever_text">This cannot be undone.</string>
+
+    <!-- Editor -->
+    <string name="title_hint">Title</string>
+    <string name="body_hint">Start writing…</string>
+    <string name="note_theme">Note theme</string>
+    <string name="checklist">Checklist</string>
+    <string name="draw">Draw</string>
+    <string name="bold">Bold</string>
+    <string name="italic">Italic</string>
+    <string name="underline">Underline</string>
+    <string name="strikethrough">Strikethrough</string>
+    <string name="highlight">Highlight</string>
+    <string name="header_1">Large heading</string>
+    <string name="header_2">Medium heading</string>
+    <string name="header_3">Small heading</string>
+    <string name="bulleted_list">Bulleted list</string>
+    <string name="numbered_list">Numbered list</string>
+    <string name="quote">Quote</string>
+
+    <!-- Drawing -->
+    <string name="pen">Pen</string>
+    <string name="marker">Marker</string>
+    <string name="eraser">Eraser</string>
+    <string name="line_width">Line width</string>
+    <string name="color_number">Color %d</string>
+    <string name="done">Done</string>
+    <string name="delete_drawing">Delete drawing</string>
+    <string name="save_drawing">Save the drawing?</string>
+    <string name="discard">Discard</string>
+    <string name="drawing_failed">The drawing could not be saved</string>
+
+    <!-- Note themes -->
+    <string name="theme_default">Default</string>
+    <string name="theme_paper">Notebook</string>
+    <string name="theme_squared">Squared</string>
+    <string name="theme_dots">Dots</string>
+    <string name="theme_sun">Sun</string>
+    <string name="theme_rose">Rose</string>
+    <string name="theme_mint">Mint</string>
+    <string name="theme_sky">Sky</string>
+    <string name="theme_lavender">Lavender</string>
+    <string name="theme_sunset">Sunset</string>
+    <string name="theme_kraft">Kraft paper</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_night">Night</string>
+
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="mode">Mode</string>
+    <string name="mode_system">System</string>
+    <string name="mode_light">Light</string>
+    <string name="mode_dark">Dark</string>
+    <string name="mode_black">Black</string>
+    <string name="app_color">App color</string>
+    <string name="accent_amber">Amber</string>
+    <string name="accent_ocean">Ocean</string>
+    <string name="accent_forest">Forest</string>
+    <string name="accent_rose">Rose</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_graphite">Graphite</string>
+    <string name="font_size">Font size</string>
+    <string name="font_1">Smallest</string>
+    <string name="font_2">Small</string>
+    <string name="font_3">Normal</string>
+    <string name="font_4">Large</string>
+    <string name="font_5">Largest</string>
+    <string name="new_note_theme">Theme for new notes</string>
+    <string name="language">Language</string>
+    <string name="language_system">System</string>
+    <string name="backup">Backup</string>
+    <string name="backup_text">Notes exist only on this phone. Uninstalling the app or losing the phone deletes them, so save a copy from time to time.</string>
+    <string name="export_backup">Save backup</string>
+    <string name="import_backup">Load backup</string>
+    <string name="export_done">Backup saved</string>
+    <string name="export_failed">The backup could not be saved</string>
+    <plurals name="import_done">
+        <item quantity="one">%d note added</item>
+        <item quantity="other">%d notes added</item>
+    </plurals>
+    <string name="import_failed">This file is not a valid backup. Nothing was changed.</string>
+    <string name="about">About</string>
+    <string name="about_text">Version %s. Free and open source (GPL-3.0). The app has no internet access and asks for no permissions.</string>
+</resources>

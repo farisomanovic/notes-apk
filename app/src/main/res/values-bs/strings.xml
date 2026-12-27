@@ -1,1 +1,157 @@
-<resources><string name="app_name">Bilješke</string></resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bilješke</string>
+
+    <!-- Common -->
+    <string name="back">Nazad</string>
+    <string name="cancel">Otkaži</string>
+    <string name="ok">U redu</string>
+    <string name="delete">Obriši</string>
+    <string name="save">Sačuvaj</string>
+    <string name="more">Više</string>
+    <string name="settings">Postavke</string>
+
+    <!-- List of notes -->
+    <string name="search">Traži u naslovima i tekstu</string>
+    <string name="clear_search">Obriši pretragu</string>
+    <string name="folder_all">Sve</string>
+    <string name="folder_uncategorized">Nekategorisano</string>
+    <string name="folder_trash">Nedavno obrisano</string>
+    <string name="folders">Folderi</string>
+    <string name="new_note">Nova bilješka</string>
+    <string name="no_notes">Ovdje još nema bilješki</string>
+    <string name="nothing_found">Ništa nije pronađeno</string>
+    <string name="drawing">Crtež</string>
+    <plurals name="notes_count">
+        <item quantity="one">%d bilješka</item>
+        <item quantity="few">%d bilješke</item>
+        <item quantity="other">%d bilješki</item>
+    </plurals>
+    <string name="selected_count">Odabrano: %d</string>
+    <string name="select_all">Odaberi sve</string>
+    <string name="cancel_selection">Poništi odabir</string>
+    <string name="pin">Zakači na vrh</string>
+    <string name="unpin">Otkači</string>
+    <string name="move_to_folder">Premjesti u folder</string>
+    <string name="moved_to_trash">Premješteno u Nedavno obrisano</string>
+    <string name="undo">Poništi</string>
+    <string name="redo">Ponovi</string>
+
+    <!-- Sorting and display -->
+    <string name="sort">Sortiranje</string>
+    <string name="sort_modified">Datum izmjene</string>
+    <string name="sort_created">Datum kreiranja</string>
+    <string name="sort_title">Naslov</string>
+    <string name="ascending">Uzlazno</string>
+    <string name="descending">Silazno</string>
+    <string name="display">Prikaz</string>
+    <string name="view_grid">Mreža</string>
+    <string name="view_list">Lista</string>
+    <string name="columns">Kolone</string>
+    <string name="title_lines">Redova naslova</string>
+    <string name="content_lines">Redova teksta</string>
+    <string name="content_lines_hint">U mreži kvadrat prikazuje onoliko redova koliko stane</string>
+    <string name="show_date">Prikaži datum</string>
+
+    <!-- Folders -->
+    <string name="new_folder">Novi folder</string>
+    <string name="rename_folder">Preimenuj folder</string>
+    <string name="folder_name">Naziv</string>
+    <string name="folder_exists">Folder s ovim nazivom već postoji</string>
+    <string name="move_up">Pomjeri gore</string>
+    <string name="move_down">Pomjeri dolje</string>
+    <string name="delete_folder_title">Obrisati folder „%s“?</string>
+    <string name="delete_folder_text">Bilješke u njemu se ne brišu, nego prelaze u Nekategorisano.</string>
+
+    <!-- Recently deleted -->
+    <string name="trash_empty">Nema obrisanih bilješki</string>
+    <string name="trash_hint">Bilješke ostaju ovdje dok ih trajno ne obrišete.</string>
+    <string name="empty_trash">Obriši sve</string>
+    <string name="restore">Vrati</string>
+    <string name="delete_forever">Obriši trajno</string>
+    <string name="delete_forever_title">Obrisati trajno?</string>
+    <string name="delete_forever_text">Ovo se ne može poništiti.</string>
+
+    <!-- Editor -->
+    <string name="title_hint">Naslov</string>
+    <string name="body_hint">Počnite pisati…</string>
+    <string name="note_theme">Tema bilješke</string>
+    <string name="checklist">Lista zadataka</string>
+    <string name="draw">Crtaj</string>
+    <string name="bold">Podebljano</string>
+    <string name="italic">Kurziv</string>
+    <string name="underline">Podvučeno</string>
+    <string name="strikethrough">Precrtano</string>
+    <string name="highlight">Istaknuto</string>
+    <string name="header_1">Veliki naslov</string>
+    <string name="header_2">Srednji naslov</string>
+    <string name="header_3">Mali naslov</string>
+    <string name="bulleted_list">Lista s tačkama</string>
+    <string name="numbered_list">Numerisana lista</string>
+    <string name="quote">Citat</string>
+
+    <!-- Drawing -->
+    <string name="pen">Olovka</string>
+    <string name="marker">Marker</string>
+    <string name="eraser">Gumica</string>
+    <string name="line_width">Debljina linije</string>
+    <string name="color_number">Boja %d</string>
+    <string name="done">Gotovo</string>
+    <string name="delete_drawing">Obriši crtež</string>
+    <string name="save_drawing">Sačuvati crtež?</string>
+    <string name="discard">Odbaci</string>
+    <string name="drawing_failed">Crtež nije moguće sačuvati</string>
+
+    <!-- Note themes -->
+    <string name="theme_default">Zadana</string>
+    <string name="theme_paper">Sveska</string>
+    <string name="theme_squared">Kvadratići</string>
+    <string name="theme_dots">Tačkice</string>
+    <string name="theme_sun">Sunce</string>
+    <string name="theme_rose">Ruža</string>
+    <string name="theme_mint">Menta</string>
+    <string name="theme_sky">Nebo</string>
+    <string name="theme_lavender">Lavanda</string>
+    <string name="theme_sunset">Zalazak</string>
+    <string name="theme_kraft">Pak papir</string>
+    <string name="theme_forest">Šuma</string>
+    <string name="theme_night">Noć</string>
+
+    <!-- Settings -->
+    <string name="appearance">Izgled</string>
+    <string name="mode">Način rada</string>
+    <string name="mode_system">Sistem</string>
+    <string name="mode_light">Svijetlo</string>
+    <string name="mode_dark">Tamno</string>
+    <string name="mode_black">Crno</string>
+    <string name="app_color">Boja aplikacije</string>
+    <string name="accent_amber">Jantar</string>
+    <string name="accent_ocean">Okean</string>
+    <string name="accent_forest">Šuma</string>
+    <string name="accent_rose">Ruža</string>
+    <string name="accent_violet">Ljubičasta</string>
+    <string name="accent_graphite">Grafit</string>
+    <string name="font_size">Veličina slova</string>
+    <string name="font_1">Najmanja</string>
+    <string name="font_2">Mala</string>
+    <string name="font_3">Normalna</string>
+    <string name="font_4">Velika</string>
+    <string name="font_5">Najveća</string>
+    <string name="new_note_theme">Tema za nove bilješke</string>
+    <string name="language">Jezik</string>
+    <string name="language_system">Sistem</string>
+    <string name="backup">Sigurnosna kopija</string>
+    <string name="backup_text">Bilješke postoje samo na ovom telefonu. Ako deinstalirate aplikaciju ili izgubite telefon, nestaju, zato povremeno sačuvajte kopiju.</string>
+    <string name="export_backup">Sačuvaj kopiju</string>
+    <string name="import_backup">Učitaj kopiju</string>
+    <string name="export_done">Kopija je sačuvana</string>
+    <string name="export_failed">Kopiju nije moguće sačuvati</string>
+    <plurals name="import_done">
+        <item quantity="one">Dodana %d bilješka</item>
+        <item quantity="few">Dodane %d bilješke</item>
+        <item quantity="other">Dodano %d bilješki</item>
+    </plurals>
+    <string name="import_failed">Ovaj fajl nije ispravna kopija. Ništa nije promijenjeno.</string>
+    <string name="about">O aplikaciji</string>
+    <string name="about_text">Verzija %s. Besplatna i otvorenog koda (GPL-3.0). Aplikacija nema pristup internetu i ne traži nikakve dozvole.</string>
+</resources>
