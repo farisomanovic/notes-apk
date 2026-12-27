@@ -39,6 +39,8 @@ android {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
+    // Libraries bring texts in 80 languages. Only the ones the app speaks are needed.
+    androidResources { localeFilters += listOf("en", "bs") }
     buildFeatures { compose = true }
     // Keep both languages in every install, so switching inside the app always works.
     bundle { language { enableSplit = false } }
