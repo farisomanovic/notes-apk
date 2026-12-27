@@ -102,7 +102,7 @@ class MainActivity : ComponentActivity() {
                 val filter by model.filter.collectAsState()
                 val query by model.query.collectAsState()
                 HomeScreen(
-                    notes, folders, prefs, filter, query, model.selected, model.gridState,
+                    notes?.items, folders, prefs, filter, query, model.selected, model.gridState,
                     onFilter = model::show, onQuery = { model.query.value = it }, onSelect = { model.selected = it }, onPrefs = app.prefs::update,
                     onOpen = model::openNote, onNew = model::newNote,
                     onFolders = { model.open(Screen.Folders) }, onSettings = { model.open(Screen.Settings) },

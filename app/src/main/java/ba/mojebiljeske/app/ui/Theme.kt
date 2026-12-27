@@ -58,7 +58,7 @@ fun colorsFor(accent: Accent, dark: Boolean, black: Boolean = false): ColorSchem
         surfaceContainerLowest = Color.White, surfaceContainerLow = c(0.15f, 0.975f),
         surfaceContainer = c(0.15f, 0.945f), surfaceContainerHigh = c(0.15f, 0.925f),
         surfaceContainerHighest = c(0.15f, 0.9f),
-        surfaceTint = c(1f, 0.29f), outline = c(0.08f, 0.5f), outlineVariant = c(0.1f, 0.82f),
+        inversePrimary = c(0.85f, 0.7f), surfaceTint = c(1f, 0.29f), outline = c(0.08f, 0.5f), outlineVariant = c(0.1f, 0.82f),
     )
     fun surface(lightness: Float) = c(0.08f, if (black) lightness - 0.06f else lightness)
     return darkColorScheme(
@@ -74,6 +74,6 @@ fun colorsFor(accent: Accent, dark: Boolean, black: Boolean = false): ColorSchem
         surfaceContainerLowest = surface(0.135f), surfaceContainerLow = surface(0.11f),
         surfaceContainer = surface(0.13f), surfaceContainerHigh = surface(0.165f),
         surfaceContainerHighest = surface(0.2f),
-        surfaceTint = c(0.85f, 0.7f), outline = c(0.08f, 0.55f), outlineVariant = c(0.08f, 0.28f),
+        inversePrimary = c(1f, 0.29f), surfaceTint = c(0.85f, 0.7f), outline = c(0.08f, 0.55f), outlineVariant = c(0.08f, 0.28f),
     )
 }

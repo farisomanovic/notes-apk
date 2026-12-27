@@ -16,6 +16,7 @@ import ba.mojebiljeske.app.core.Doc
 import ba.mojebiljeske.app.core.Folder
 import ba.mojebiljeske.app.core.NoteSummary
 import ba.mojebiljeske.app.core.Sketch
+import ba.mojebiljeske.app.core.SortBy
 import ba.mojebiljeske.app.core.sorted
 import ba.mojebiljeske.app.data.Counts
 import ba.mojebiljeske.app.data.Filter
@@ -29,7 +30,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -42,6 +45,11 @@ sealed interface Screen {
     data object Settings : Screen
     class Editor(val model: EditorModel) : Screen
     class Draw(val model: DrawModel, val editor: EditorModel) : Screen
+}
+
+/** Notes on the main screen and what they were chosen and sorted by. */
+data class NoteList(val items: List<NoteSummary>, val filter: Filter, val query: String, val sortBy: SortBy, val ascending: Boolean) {
+    fun sameKind(other: NoteList) = copy(items = emptyList()) == other.copy(items = emptyList())
 }
 
 /** Things to tell the user once. */
@@ -73,11 +81,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _messages = Channel<Message>(Channel.UNLIMITED)
     val messages = _messages.receiveAsFlow()
 
+    private var shown: NoteList? = null
+
     /** Null until the first load finishes. A search always covers all folders. */
-    val notes: StateFlow<List<NoteSummary>?> =
+    val notes: StateFlow<NoteList?> =
         combine(repository.changes, filter, query) { _, f, q -> f to q }
-            .mapLatest { (f, q) -> repository.read { list(if (q.isBlank()) f else Filter.All, q) } }
-            .combine(app.prefs.state) { list, p -> list.sorted(p.sortBy, p.ascending) }
+            .mapLatest { (f, q) -> NoteList(repository.read { list(if (q.isBlank()) f else Filter.All, q) }, f, q, SortBy.MODIFIED, false) }
+            .combine(app.prefs.state) { list, p -> list.copy(items = list.items.sorted(p.sortBy, p.ascending), sortBy = p.sortBy, ascending = p.ascending) }
+            .distinctUntilChanged()
+            .onEach { new ->
+                // Another folder, search or order starts from the top. Otherwise the grid would follow the note it was at.
+                if (shown?.sameKind(new) == false) gridState.requestScrollToItem(0)
+                shown = new
+            }
             .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val trash: StateFlow<List<NoteSummary>> =
@@ -99,7 +115,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun show(new: Filter) {
         filter.value = new
         query.value = ""
-        gridState.requestScrollToItem(0)
     }
 
     fun open(screen: Screen) { screens += screen }
