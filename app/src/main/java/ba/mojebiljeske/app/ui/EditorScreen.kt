@@ -44,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -115,7 +116,8 @@ fun EditorScreen(
                         model.attach(view)
                     }
                 },
-                modifier = Modifier.weight(1f).fillMaxWidth(),
+                // Without clipping, scrolled text would be drawn over the bar above.
+                modifier = Modifier.weight(1f).fillMaxWidth().clipToBounds(),
                 update = { view ->
                     if (view.tag != look to ruling) {
                         view.setLook(look, ruling)

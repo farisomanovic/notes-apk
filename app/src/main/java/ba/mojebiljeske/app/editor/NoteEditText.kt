@@ -6,6 +6,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.os.Build
 import android.text.Editable
 import android.text.InputType
 import android.text.Spannable
@@ -266,12 +267,23 @@ class NoteEditText(context: Context, private val drawings: Drawings) : EditText(
                 } else {
                     fixParagraphAt(editStart)
                 }
+                if ('\n' in new) fixLineSpacing()
                 typingAt = s.getSpanStart(EDIT_END)
                 s.removeSpan(EDIT_END)
             }
             onEdit()
             reportFormat()
         }
+    }
+
+    /**
+     * Older versions of Android leave out the spacing of the last line and do not add it when another line
+     * comes after it. A tiny change of the spacing makes them measure all lines again.
+     */
+    private fun fixLineSpacing() {
+        if (Build.VERSION.SDK_INT >= 31) return
+        val spacing = look.em * 0.3f
+        setLineSpacing(if (lineSpacingExtra == spacing) spacing + 0.01f else spacing, 1f)
     }
 
     /** Enter on an empty list item ends the list. */
