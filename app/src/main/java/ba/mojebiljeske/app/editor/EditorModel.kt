@@ -39,6 +39,7 @@ class EditorModel(private val repository: Repository, private val note: Note, pr
     private val history = History(State(note.doc, 0))
     private var view: EditorView? = null
     private var dirty = false
+    private var focusBody = isNew // a new note is ready for typing at once
     private var pendingDrawing: Pair<String?, String?>? = null
     private val handler = Handler(Looper.getMainLooper())
     private val flushLater = Runnable { flush() }
@@ -55,6 +56,17 @@ class EditorModel(private val repository: Repository, private val note: Note, pr
         view.body.onRedo = { redo() }
         pendingDrawing?.let { (old, new) -> applyDrawing(view, old, new) }
         pendingDrawing = null
+        if (focusBody) view.post {
+            view.body.requestFocus()
+            view.showKeyboard()
+        }
+        focusBody = false
+    }
+
+    /** The app is leaving the screen, maybe only because the phone is being rotated. */
+    fun pause() {
+        focusBody = view?.body?.isFocused == true
+        flush()
     }
 
     fun detach(view: EditorView) {

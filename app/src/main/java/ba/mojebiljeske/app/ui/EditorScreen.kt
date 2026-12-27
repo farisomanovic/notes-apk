@@ -113,11 +113,6 @@ fun EditorScreen(
                         view.setLook(look, ruling)
                         view.tag = look to ruling
                         model.attach(view)
-                        // A new note is ready for typing at once.
-                        if (model.id == null) view.post {
-                            view.body.requestFocus()
-                            view.showKeyboard()
-                        }
                     }
                 },
                 modifier = Modifier.weight(1f).fillMaxWidth(),

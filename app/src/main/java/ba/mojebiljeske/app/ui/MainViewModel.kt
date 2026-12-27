@@ -213,7 +213,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     // The system may close the app in the background. These bring the user back to the same place.
 
-    fun flush() = screens.forEach { if (it is Screen.Editor) it.model.flush() }
+    fun pause() = screens.forEach { if (it is Screen.Editor) it.model.pause() }
 
     fun save(state: Bundle) {
         state.putString("filter", when (val f = filter.value) {

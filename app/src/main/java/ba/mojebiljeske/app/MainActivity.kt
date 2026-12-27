@@ -62,7 +62,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        model.flush()
+        model.pause()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
