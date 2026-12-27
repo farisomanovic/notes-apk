@@ -56,8 +56,8 @@ private val themes = listOf(
 @Composable
 fun noteTheme(key: String): NoteTheme = themes.firstOrNull { it.key == key } ?: defaultTheme()
 
-@Composable
-fun allNoteThemes(): List<NoteTheme> = listOf(defaultTheme()) + themes
+/** Keys of all themes in the order they are offered. */
+val ThemeKeys = listOf("") + themes.map { it.key }
 
 @Composable
 private fun defaultTheme(): NoteTheme {

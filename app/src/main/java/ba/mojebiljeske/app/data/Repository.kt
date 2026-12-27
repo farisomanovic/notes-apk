@@ -124,7 +124,7 @@ class Repository(context: Context) {
     fun ids(): List<Long> = db.rawQuery("SELECT id FROM notes ORDER BY id", null).rows { getLong(0) }
 
     fun insert(note: Note): Long = db.insertOrThrow("notes", null, content(note.title, note.doc).apply {
-        put("folder_id", note.folderId)
+        put("folder_id", note.folderId?.takeIf { id -> folders().any { it.id == id } })
         put("theme", note.theme)
         put("pinned", note.pinned)
         put("created", note.created)
