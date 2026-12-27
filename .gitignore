@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
+*.apk
+*.aab
+
+# Signing secrets must never be committed
+keystore.properties
+*.jks
+*.keystore
